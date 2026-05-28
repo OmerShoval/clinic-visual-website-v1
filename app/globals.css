@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #e60023;
+  --canvas: #ffffff;
+  --surface-card: #f6f6f3;
+  --surface-soft: #fbfbf9;
+  --ink: #000000;
+  --hairline: #dadad3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-soft);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pinterest-style pin card hover */
+.pin-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Wave glow text */
+.wave-glow {
+  text-shadow: 0 0 40px rgba(100, 181, 246, 0.4);
+}
+
+/* Masonry grid */
+.masonry-grid {
+  columns: 2;
+  column-gap: 8px;
+}
+@media (min-width: 768px) {
+  .masonry-grid {
+    columns: 3;
+  }
+}
+@media (min-width: 1280px) {
+  .masonry-grid {
+    columns: 4;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+/* Progress bar orbital dots container */
+.orbital-center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Smooth number transition */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-animate {
+  animation: countUp 0.4s ease forwards;
+}
+
+/* Glass card effect for GIF overlay content */
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Card border glow for the wave canvas card */
+.card-border {
+  background: linear-gradient(135deg, rgba(100, 181, 246, 0.15), rgba(13, 71, 161, 0.15));
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.gradient-border {
+  background: linear-gradient(135deg, rgba(100, 181, 246, 0.2), rgba(0, 96, 100, 0.2));
+  border: 1px solid rgba(100, 181, 246, 0.4);
+}
+
+.inner-glow {
+  box-shadow: inset 0 0 20px rgba(100, 181, 246, 0.15);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Trial success bar animation */
+@keyframes growWidth {
+  from { width: 0; }
+}
+.trial-bar {
+  animation: growWidth 0.8s ease forwards;
+}
